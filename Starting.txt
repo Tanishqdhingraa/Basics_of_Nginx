@@ -1,0 +1,94 @@
+GINX SETUP (WINDOWS + DOCKER + UBUNTU)
+
+✅ 1. NGINX ON UBUNTU (WSL - WINDOWS)
+
+Step 1: Open WSL (Ubuntu)
+    wsl
+Step 2: Update packages
+    sudo apt-get update
+Step 3: Install nginx
+    sudo apt-get install -y nginx
+Step 4: Verify installation
+    nginx -v
+Step 5: Start nginx
+    sudo service nginx star
+Step 6: Open browser
+http://localhost:80
+
+
+✅ 2. NGINX USING DOCKER (WINDOWS)
+
+Step 0: Make sure Docker Desktop is RUNNING
+Step 1: Run Ubuntu container
+    docker run -it -p 8080:80 ubuntu
+Step 2: Inside container → update packages
+    apt-get update
+Step 3: Install nginx
+    apt-get install -y nginx
+Step 4: Verify nginx
+    nginx -v
+Step 5: Start nginx
+    nginx
+Step 6: Open browser
+http://localhost:8080
+
+⚠️ IMPORTANT NOTE (VERY IMPORTANT)
+
+Ubuntu container does NOT auto-run nginx in foreground
+So container may stop → fix using:
+nginx -g "daemon off;"
+OR better use nginx official image:
+docker run -d -p 8080:80 nginx
+
+Then open:
+http://localhost:8080
+
+✅ 3. NGINX CONFIG FILE (INSIDE UBUNTU / DOCKER)
+
+Step 1: Install vim
+    apt-get install -y vim
+Step 2: Open config file
+    vim /etc/nginx/nginx.conf
+
+✅ 4. SAMPLE NGINX CONFIG
+
+events {}
+http {
+server {
+listen 80;
+server_name _;
+location / {
+  return 200 "Hello from Nginx Server";
+    }
+    }
+}
+
+✅ 5. RELOAD NGINX
+    nginx -s reload
+
+
+✅ 6. TEST OUTPUT
+
+If using WSL:
+http://localhost:80
+
+If using Docker:
+http://localhost:8080
+
+Output:
+
+Hello from Nginx Server
+
+🧠 BONUS (BEST PRACTICE - RECOMMENDED)
+Instead of manual install inside ubuntu container,
+use official nginx image:
+
+docker run -d -p 8080:80 nginx
+
+OR with custom config:
+
+docker run -d -p 8080:80
+-v %cd%/nginx.conf:/etc/nginx/nginx.conf
+nginx
+
+🚀 DONE
